@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Building Enterprise Websites with Liferay and AI prerequisites · Liferay Community APAC</title>
-  <meta name="description" content="Get ready for the two-day Building Enterprise Websites with Liferay and AI course: prepare your computer and Docker, download Liferay DXP ahead of time, install VS Code and your own AI coding agent, and check it all with that agent.">
+  <meta name="description" content="Get ready for the two-day Building Enterprise Websites with Liferay and AI course: prepare your computer, choose Docker or no Docker to run Liferay, download Liferay DXP ahead of time, install VS Code and your own AI coding agent, and check it all with that agent.">
   <meta property="og:title" content="Building Enterprise Websites with Liferay and AI prerequisites · Liferay Community APAC">
-  <meta property="og:description" content="Get ready for the two-day Building Enterprise Websites with Liferay and AI course: prepare your computer and Docker, download Liferay DXP ahead of time, install VS Code and your own AI coding agent, and check it all with that agent.">
+  <meta property="og:description" content="Get ready for the two-day Building Enterprise Websites with Liferay and AI course: prepare your computer, choose Docker or no Docker to run Liferay, download Liferay DXP ahead of time, install VS Code and your own AI coding agent, and check it all with that agent.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/">
   <meta property="og:url" content="https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/">
@@ -50,7 +50,7 @@
           <p><strong class="mc-done">0</strong> of <span class="mc-total">0</span> done</p>
         </div>
         <nav aria-label="Steps">
-          <ol class="mc-toc"><li><a href="#computer">Prepare your computer</a></li><li><a href="#docker">Install Docker</a></li><li><a href="#downloads">Download ahead of time</a></li><li><a href="#tools">Install your tools</a></li><li><a href="#check">Check with your AI agent</a></li></ol>
+          <ol class="mc-toc"><li><a href="#computer">Prepare your computer</a></li><li><a href="#runtime">Choose how to run Liferay</a></li><li><a href="#downloads">Download ahead of time</a></li><li><a href="#tools">Install your tools</a></li><li><a href="#check">Check with your AI agent</a></li></ol>
         </nav>
         <button type="button" class="mc-reset">Clear my checklist</button>
       </aside>
@@ -131,14 +131,14 @@ javac 21.0.5</code></pre>
             <input type="checkbox" id="bw-space" data-key="space">
             <div>
               <label for="bw-space" class="check-title">16 GB of memory and 20 GB of free disk space</label>
-              <p>Liferay DXP, its search engine and the PostgreSQL database run on your computer, in Docker or (without Docker) directly, next to your editor and browser. You need 16 GB of memory installed, and Docker gets 8 GB of it (step 2). Close other heavy applications during the course.</p>
+              <p>Liferay DXP, its search engine and the PostgreSQL database run on your computer, in Docker or (without Docker) directly, next to your editor and browser. You need 16 GB of memory installed. With Docker (Option A in step 2), Docker gets 8 GB of it. Close other heavy applications during the course.</p>
             </div>
           </li>
           <li class="check-item">
             <input type="checkbox" id="bw-admin" data-key="admin">
             <div>
               <label for="bw-admin" class="check-title">Permission to install software</label>
-              <p>A company laptop may block installs, Docker or local servers. Check with your IT team before the course. If Docker isn't allowed, use the <em>Without Docker</em> path in step 2 and tell your instructor before the course. Either way, and ask them to allow ports 8080 and 5432 on <code>localhost</code>.</p>
+              <p>A company laptop may block installs, Docker or local servers. Check with your IT team before the course. If Docker isn't allowed, choose Option B in step 2. Either way, and ask them to allow ports 8080 and 5432 on <code>localhost</code>.</p>
             </div>
           </li>
           <li class="check-item">
@@ -156,88 +156,77 @@ javac 21.0.5</code></pre>
         </ul>
       </section>
 
-      <section class="mc-step" id="docker" aria-labelledby="docker-h">
+      <section class="mc-step" id="runtime" aria-labelledby="runtime-h">
         <div class="mc-step-head">
           <span class="mc-num" aria-hidden="true">2</span>
           <div>
-            <h2 id="docker-h">Install Docker</h2>
-            <p>Docker is recommended. The course runs Liferay DXP and its PostgreSQL database as containers, so the setup is the same on every system. On macOS and Windows, choose one of two options:</p>
+            <h2 id="runtime-h">Choose how to run Liferay</h2>
+            <p>Liferay DXP and its PostgreSQL database run on your computer. Choose one of two options. <strong>Both are fine</strong>: every exercise works the same with either, and so does your AI agent.</p>
             <ul>
-              <li><strong>Option A, free:</strong> Colima on macOS, Rancher Desktop on Windows. Free and open source, for any company size.</li>
-              <li><strong>Option B, Docker Desktop:</strong> if you already have it, or your company licenses it. Docker Desktop is free only for personal use, education and small businesses (fewer than 250 employees and less than $10 million in revenue).</li>
+              <li><strong>Option A, Docker:</strong> PostgreSQL and Liferay run as containers, the same way on every system. Choose it if you have Docker or can install it.</li>
+              <li><strong>Option B, without Docker:</strong> PostgreSQL is installed on your computer, and Liferay runs as a Tomcat bundle. Choose it if you can't or don't want to run Docker, on a managed laptop for example. On Windows it needs no admin rights.</li>
             </ul>
-            <p>On Linux, use Docker Engine: it's free. Install only <strong>one</strong> option. If you have both, quit the one you don't use before the course.</p>
-            <p><strong>Can't install Docker?</strong> On a managed laptop, for example: see <a href="#no-docker">Without Docker</a> at the end of this step.</p>
+            <p>Prepare your option, tick it, and download what it needs in step 3. If you're unsure, ask your instructor before the course.</p>
           </div>
         </div>
         <ul class="checklist">
-          <li class="check-item">
-            <input type="checkbox" id="bw-docker" data-key="docker">
+          <li class="check-group-label" aria-hidden="true">Choose one option</li>
+          <li class="check-item choice" id="option-a">
+            <input type="radio" name="bw-runtime" data-group="runtime" id="bw-docker" data-key="docker">
             <div>
-              <label for="bw-docker" class="check-title">A Docker engine with Docker Compose, running</label>
-              <p>Option A or B on macOS and Windows, Docker Engine on Linux. Start it before you check it.</p>
-              <details class="howto" open>
-                <summary>How to install</summary>
-                <div class="os"><h4>macOS, option A (free): Colima</h4><p>Needs macOS 13 or later and <a href="https://brew.sh/">Homebrew</a>. Install Colima, the Docker command line and Docker Compose, let Docker find Compose, then start Colima with the 8 GB of memory and 4 CPUs the course needs:</p><pre class="cmd"><code>brew install colima docker docker-compose
+              <label for="bw-docker" class="check-title">Option A: Docker, running, with 8 GB of memory</label>
+              <p>A Docker engine with Docker Compose. On macOS and Windows, a free one (Colima on macOS, Rancher Desktop on Windows, free and open source for any company size) or Docker Desktop, if you already have it or your company licenses it: Docker Desktop is free only for personal use, education and small businesses (fewer than 250 employees and less than $10 million in revenue). On Linux, Docker Engine, which is free. Install only <strong>one</strong>; if you have two, quit the one you don't use before the course.</p>
+              <details class="howto">
+                <summary>How to install Docker</summary>
+                <div class="os"><h4>macOS, free: Colima</h4><p>Needs macOS 13 or later and <a href="https://brew.sh/">Homebrew</a>. Install Colima, the Docker command line and Docker Compose, let Docker find Compose, then start Colima with the 8 GB of memory and 4 CPUs the course needs:</p><pre class="cmd"><code>brew install colima docker docker-compose
 mkdir -p ~/.docker/cli-plugins
 ln -sfn "$(brew --prefix)/opt/docker-compose/bin/docker-compose" ~/.docker/cli-plugins/docker-compose
 colima start --cpu 4 --memory 8 --vm-type vz --mount-type virtiofs</code></pre><p class="note">Colima doesn't start on its own after you restart your Mac: run <code>colima start</code> again (it remembers the settings). Colima shares your home folder with the containers, so keep the course folder inside it, as the workbook does.</p></div>
-                <div class="os"><h4>macOS, option B: Docker Desktop</h4><p>Install <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop for Mac</a> for your chip (Apple silicon or Intel), or use Homebrew. Then open Docker from Applications. It includes Docker Compose.</p><pre class="cmd"><code>brew install --cask docker</code></pre></div>
-                <div class="os"><h4>Windows, option A (free): Rancher Desktop</h4><p>Install <a href="https://rancherdesktop.io/">Rancher Desktop</a>, or run the command below, then start it. On first start, choose these two settings (later, in <em>Preferences</em>):</p><ul><li><strong>Container engine: dockerd (moby)</strong>, so the <code>docker</code> and <code>docker compose</code> commands work.</li><li><strong>Kubernetes: off</strong>. It's on by default and uses memory Liferay needs.</li></ul><pre class="cmd"><code>winget install --id SUSE.RancherDesktop -e</code></pre><p class="note">Rancher Desktop runs its containers in WSL 2. If Windows asks to install or update WSL, accept and restart.</p></div>
-                <div class="os"><h4>Windows, option B: Docker Desktop</h4><p>Install <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop for Windows</a>, or run the command below. Restart when asked, then start Docker Desktop. It includes Docker Compose and runs its containers in WSL 2.</p><pre class="cmd"><code>winget install --id Docker.DockerDesktop -e</code></pre></div>
+                <div class="os"><h4>macOS: Docker Desktop</h4><p>Install <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop for Mac</a> for your chip (Apple silicon or Intel), or use Homebrew. Then open Docker from Applications. It includes Docker Compose.</p><pre class="cmd"><code>brew install --cask docker</code></pre></div>
+                <div class="os"><h4>Windows, free: Rancher Desktop</h4><p>Install <a href="https://rancherdesktop.io/">Rancher Desktop</a>, or run the command below, then start it. On first start, choose these two settings (later, in <em>Preferences</em>):</p><ul><li><strong>Container engine: dockerd (moby)</strong>, so the <code>docker</code> and <code>docker compose</code> commands work.</li><li><strong>Kubernetes: off</strong>. It's on by default and uses memory Liferay needs.</li></ul><pre class="cmd"><code>winget install --id SUSE.RancherDesktop -e</code></pre><p class="note">Rancher Desktop runs its containers in WSL 2. If Windows asks to install or update WSL, accept and restart.</p></div>
+                <div class="os"><h4>Windows: Docker Desktop</h4><p>Install <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop for Windows</a>, or run the command below. Restart when asked, then start Docker Desktop. It includes Docker Compose and runs its containers in WSL 2.</p><pre class="cmd"><code>winget install --id Docker.DockerDesktop -e</code></pre></div>
                 <div class="os"><h4>Linux: Docker Engine (free)</h4><p>Install <a href="https://docs.docker.com/engine/install/">Docker Engine</a> and the <a href="https://docs.docker.com/compose/install/linux/">Compose plugin</a> for your distribution from Docker's own package repository (packages <code>docker-ce</code> and <code>docker-compose-plugin</code>). Then let your user run Docker without <code>sudo</code>, and sign out and back in:</p><pre class="cmd"><code>sudo usermod -aG docker $USER</code></pre></div>
+              </details>
+              <details class="howto">
+                <summary>How to give Docker 8 GB of memory</summary>
+                <p>Liferay and its search engine need about 6 GB, and PostgreSQL needs some too. With less, Liferay restarts in a loop or stops with exit code 137.</p>
+                <div class="os"><h4>macOS with Colima</h4><p>The <code>colima start</code> command above already sets 8 GB. To change it later: <code>colima stop</code>, then <code>colima start --memory 8</code>.</p></div>
+                <div class="os"><h4>macOS with Docker Desktop</h4><p>Open Docker Desktop → <em>Settings</em> (the gear icon) → <em>Resources</em> → <em>Advanced</em>, set <strong>Memory</strong> to 8 GB or more, then click <strong>Apply &amp; restart</strong>.</p></div>
+                <div class="os"><h4>Windows (Rancher Desktop or Docker Desktop)</h4><p>Both run their containers in WSL 2, which gives Docker half of your computer's memory by default: 8 GB on a 16 GB laptop, so there's usually nothing to set. Only if the check below shows less than 7.5 GB, write the limit to <code>.wslconfig</code> in your user folder in PowerShell, restart WSL, then quit and start Rancher Desktop or Docker Desktop again. If you already have a <code>.wslconfig</code>, open it instead and set <code>memory=8GB</code> under <code>[wsl2]</code>.</p><pre class="cmd"><code>Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value "[wsl2]`nmemory=8GB"
+wsl --shutdown</code></pre></div>
+                <div class="os"><h4>Linux (Docker Engine)</h4><p>Docker Engine uses your computer's memory directly: nothing to set. Also check that <code>id -u</code> prints <code>1000</code>: Liferay's container writes its log files for that user ID only, and your agent needs to read them. If it prints another number, choose Option B instead.</p></div>
               </details>
               <p class="check-label">Check it</p>
               <pre class="cmd"><code>docker compose version
-docker run --rm hello-world</code></pre>
-              <p class="expect">You should see something like:</p>
+docker run --rm hello-world
+docker info --format "{{.MemTotal}}"</code></pre>
+              <p class="expect">You should see the Compose version, <code>Hello from Docker!</code>, and a number of bytes of about 8 GB or more, something like:</p>
               <pre class="cmd out"><code>Docker Compose version v2.29.1
 ...
 Hello from Docker!
-This message shows that your installation appears to be working correctly.</code></pre>
+...
+8307101696</code></pre>
             </div>
           </li>
-          <li class="check-item">
-            <input type="checkbox" id="bw-dockermem" data-key="dockermem">
+          <li class="check-item choice" id="option-b">
+            <input type="radio" name="bw-runtime" data-group="runtime" id="bw-postgres" data-key="postgres">
             <div>
-              <label for="bw-dockermem" class="check-title">8 GB of memory for Docker</label>
-              <p>Liferay and its search engine need about 6 GB, and PostgreSQL needs some too. With less, Liferay restarts in a loop or stops with exit code 137.</p>
-              <details class="howto" open>
-                <summary>How to set it</summary>
-                <div class="os"><h4>macOS, option A (Colima)</h4><p>The <code>colima start</code> command above already sets 8 GB. To change it later: <code>colima stop</code>, then <code>colima start --memory 8</code>.</p></div>
-                <div class="os"><h4>macOS, option B (Docker Desktop)</h4><p>Open Docker Desktop → <em>Settings</em> (the gear icon) → <em>Resources</em> → <em>Advanced</em>, set <strong>Memory</strong> to 8 GB or more, then click <strong>Apply &amp; restart</strong>.</p></div>
-                <div class="os"><h4>Windows, option A or B (Rancher Desktop or Docker Desktop)</h4><p>Both run their containers in WSL 2, which gives Docker half of your computer's memory by default: 8 GB on a 16 GB laptop, so there's usually nothing to set. Only if the check below shows less than 7.5 GB, write the limit to <code>.wslconfig</code> in your user folder in PowerShell, restart WSL, then quit and start Rancher Desktop or Docker Desktop again. If you already have a <code>.wslconfig</code>, open it instead and set <code>memory=8GB</code> under <code>[wsl2]</code>.</p><pre class="cmd"><code>Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value "[wsl2]`nmemory=8GB"
-wsl --shutdown</code></pre></div>
-                <div class="os"><h4>Linux (Docker Engine)</h4><p>Docker Engine uses your computer's memory directly: nothing to set. Also check that <code>id -u</code> prints <code>1000</code>: Liferay's container writes its log files for that user ID only, and your agent needs to read them. If it prints another number, also download the Liferay DXP bundle in step 3, so you can run Liferay without a container.</p></div>
-              </details>
-              <p class="check-label">Check it</p>
-              <pre class="cmd"><code>docker info --format "{{.MemTotal}}"</code></pre>
-              <p class="expect">You should see a number of bytes of about 8 GB or more, something like:</p>
-              <pre class="cmd out"><code>8307101696</code></pre>
-            </div>
-          </li>
-        </ul>
-        <details class="howto" id="no-docker" style="margin-top:1rem">
-          <summary>Without Docker: PostgreSQL on your computer, and Liferay as a Tomcat bundle</summary>
-          <p>If you can't install or run Docker, Liferay runs as a <strong>Tomcat bundle</strong> with <strong>PostgreSQL 16 installed on your computer</strong>. Every exercise works the same. Prepare these instead of Docker, and tell your instructor before the course. Then tick this step's two items, and download the bundle in step 3 instead of the two images.</p>
+              <label for="bw-postgres" class="check-title">Option B: PostgreSQL 16 on your computer, running</label>
+              <p>Liferay runs as a Tomcat bundle, which you download in step 3, and uses a PostgreSQL 16 installed on your computer. Install it and leave it running. On the first morning, Setup S.2 of the workbook (Option B) creates the course's database and starts Liferay.</p>
+              <details class="howto">
+                <summary>How to install PostgreSQL 16</summary>
           <div class="os"><h4>macOS (Homebrew)</h4><pre class="cmd"><code>brew install postgresql@16
 brew services start postgresql@16</code></pre><p>No Homebrew? <a href="https://postgresapp.com/">Postgres.app</a> works too: put it in <em>Applications</em>, open it, then create and start a PostgreSQL 16 server.</p></div>
           <div class="os"><h4>Windows, without admin rights</h4><p>Download the <strong>PostgreSQL 16</strong> zip for Windows x86-64 from <a href="https://www.enterprisedb.com/download-postgresql-binaries">EDB's binaries page</a> and extract it to <code>C:\courses</code>, which gives <code>C:\courses\pgsql</code>. Then, in PowerShell:</p><pre class="cmd"><code>C:\courses\pgsql\bin\initdb.exe -D C:\courses\pgsql-data -U postgres -A trust -E UTF8 --no-locale
 C:\courses\pgsql\bin\pg_ctl.exe -D C:\courses\pgsql-data -l C:\courses\pgsql-data\server.log start</code></pre><p class="note">It doesn't start with Windows: run the <code>pg_ctl.exe … start</code> line again after each restart. With admin rights, EDB's PostgreSQL 16 installer works too.</p></div>
           <div class="os"><h4>Linux (Ubuntu or Debian)</h4><pre class="cmd"><code>sudo apt install postgresql</code></pre><p class="note">Check the version with <code>psql --version</code>. If it's older than 16 (Ubuntu 22.04 has 14), install <code>postgresql-16</code> from <a href="https://www.postgresql.org/download/linux/ubuntu/">PostgreSQL's own apt repository</a> instead.</p></div>
-          <p>Leave PostgreSQL running. On the first morning, Setup S.2 of the workbook (<em>Without Docker</em>) creates the course's database user and database, and starts Liferay. Liferay alone takes about 4 GB of memory, so 16 GB on your computer still applies.</p>
-          <p class="check-label">Check it</p>
-          <pre class="cmd"><code>psql --version</code></pre>
-          <p class="expect">You should see <code>psql (PostgreSQL) 16.x</code>. On Windows with the zip, run <code>C:\courses\pgsql\bin\psql.exe --version</code>.</p>
-        </details>
-        <script>
-          (function () {
-            var d = document.getElementById('no-docker');
-            function open() { if (location.hash === '#no-docker') { d.open = true; d.scrollIntoView(); } }
-            window.addEventListener('hashchange', open);
-            open();
-          })();
-        </script>
+              </details>
+              <p class="check-label">Check it</p>
+              <pre class="cmd"><code>psql --version</code></pre>
+              <p class="expect">You should see <code>psql (PostgreSQL) 16.x</code>. On Windows with the zip, run <code>C:\courses\pgsql\bin\psql.exe --version</code>.</p>
+            </div>
+          </li>
+        </ul>
       </section>
 
       <section class="mc-step" id="downloads" aria-labelledby="downloads-h">
@@ -245,42 +234,35 @@ C:\courses\pgsql\bin\pg_ctl.exe -D C:\courses\pgsql-data -l C:\courses\pgsql-dat
           <span class="mc-num" aria-hidden="true">3</span>
           <div>
             <h2 id="downloads-h">Download ahead of time</h2>
-            <p>These downloads are a few GB. Do them at home or the office, so the course doesn't depend on the venue's Wi-Fi. Start Docker first. Without Docker, skip the two images and download the Liferay DXP bundle instead (under the first item).</p>
+            <p>These downloads are a few GB. Do them at home or the office, so the course doesn't depend on the venue's Wi-Fi. Download what your option from step 2 needs, and get your activation key.</p>
           </div>
         </div>
         <ul class="checklist">
-          <li class="check-item">
-            <input type="checkbox" id="bw-dxp" data-key="dxp">
+          <li class="check-group-label" aria-hidden="true">Liferay DXP 2026.Q3.10, for your option</li>
+          <li class="check-item choice">
+            <input type="radio" name="bw-download" data-group="download" id="bw-dxp" data-key="dxp">
             <div>
-              <label for="bw-dxp" class="check-title">Liferay DXP 2026.Q3.10 image</label>
-              <p>Liferay DXP as a Docker image, for both Intel and Apple silicon. It's the largest download: about 2 GB, and about 5 GB on disk.</p>
-              <p class="check-label">Download and check it</p>
+              <label for="bw-dxp" class="check-title">Option A: the Liferay DXP and PostgreSQL images</label>
+              <p>Liferay DXP as a Docker image, for both Intel and Apple silicon: the largest download, about 2 GB, and about 5 GB on disk. And PostgreSQL, the database Liferay runs on, in its own container. Start Docker first.</p>
+              <p class="check-label">Download and check them</p>
               <pre class="cmd"><code>docker pull liferay/dxp:2026.q3.10
-docker image ls liferay/dxp</code></pre>
-              <p class="expect">You should see a line for <code>liferay/dxp</code> with the tag <code>2026.q3.10</code>. The columns differ between Docker versions.</p>
-              <details class="howto">
-                <summary>Without Docker, on Linux if <code>id -u</code> isn't 1000, or if your instructor asks: the Liferay DXP bundle</summary>
+docker pull postgres:16
+docker image ls</code></pre>
+              <p class="expect">You should see <code>liferay/dxp</code> with the tag <code>2026.q3.10</code>, and <code>postgres</code> with the tag <code>16</code>. The columns differ between Docker versions.</p>
+            </div>
+          </li>
+          <li class="check-item choice">
+            <input type="radio" name="bw-download" data-group="download" id="bw-bundle" data-key="bundle">
+            <div>
+              <label for="bw-bundle" class="check-title">Option B: the Liferay DXP bundle</label>
+              <p>Liferay DXP as a Tomcat bundle, about 1.3 GB. Save it in Liferay's download cache, where Blade finds it on the first morning.</p>
                 <p>The course can run Liferay as a Tomcat bundle instead of a container. Save the bundle (about 1.3 GB) in Liferay's download cache. On macOS and Linux:</p>
                 <pre class="cmd"><code>mkdir -p ~/.liferay/bundles
 curl -L -o ~/.liferay/bundles/liferay-dxp-tomcat-2026.q3.10-1793707249.7z https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.7z</code></pre>
                 <p>On Windows (PowerShell):</p>
                 <pre class="cmd"><code>New-Item -ItemType Directory -Force "$env:USERPROFILE\.liferay\bundles"
 curl.exe -L -o "$env:USERPROFILE\.liferay\bundles\liferay-dxp-tomcat-2026.q3.10-1793707249.7z" https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.7z</code></pre>
-                <p class="note">Without Docker, tick this item and the PostgreSQL image item once the bundle is saved.</p>
-              </details>
-            </div>
-          </li>
-          <li class="check-item">
-            <input type="checkbox" id="bw-image" data-key="image">
-            <div>
-              <label for="bw-image" class="check-title">PostgreSQL image</label>
-              <p>The database Liferay runs on, in its own container.</p>
-              <p class="check-label">Download and check it</p>
-              <pre class="cmd"><code>docker pull postgres:16
-docker image ls postgres</code></pre>
-              <p class="expect">You should see something like:</p>
-              <pre class="cmd out"><code>REPOSITORY   TAG   IMAGE ID       CREATED       SIZE
-postgres     16    3f8b2c1d9a7e   2 weeks ago   453MB</code></pre>
+              <p class="expect">The file <code>liferay-dxp-tomcat-2026.q3.10-1793707249.7z</code> is in <code>.liferay/bundles</code> in your home folder, about 1.3 GB.</p>
             </div>
           </li>
           <li class="check-item">
@@ -378,7 +360,7 @@ postgres     16    3f8b2c1d9a7e   2 weeks ago   453MB</code></pre>
         </ol>
         <div class="mc-prompt">
           <div class="mc-prompt-head"><span>Prompt</span><button type="button" class="mc-copy" data-copy="bw-prompt-text" data-label="Copy" data-copied="Copied" data-fail="Select and copy">Copy</button></div>
-          <pre id="bw-prompt-text">Check that my computer is ready for the Building Enterprise Websites with Liferay and AI course. First tell me my operating system and shell. Then run each check in the terminal, one at a time. Don&#x27;t install, update or change anything. If `docker` isn&#x27;t installed, I&#x27;m taking the course without Docker: skip checks 4, 5, 6 and 11, and run check 12 instead.
+          <pre id="bw-prompt-text">Check that my computer is ready for the Building Enterprise Websites with Liferay and AI course. First tell me my operating system and shell. Then run each check in the terminal, one at a time. Don&#x27;t install, update or change anything. If `docker` isn&#x27;t installed, I chose Option B (without Docker): skip checks 4, 5, 6 and 11, and run check 12 instead.
 
 1. Git: run `git version`. PASS if Git is installed.
 2. Java: run `java -version` and `javac -version`. PASS if both report version 21.x (a JDK, not just a JRE).
@@ -388,14 +370,14 @@ postgres     16    3f8b2c1d9a7e   2 weeks ago   453MB</code></pre>
 6. Images: run `docker image ls liferay/dxp:2026.q3.10` and `docker image ls postgres:16`. PASS if both images are listed.
 7. Memory: report the total and the currently available RAM. PASS if at least 16 GB is installed; WARN if less than 8 GB is available now.
 8. Disk: check the free space on the drive Docker stores its data on. PASS if at least 20 GB is free.
-9. Ports: check whether anything is already listening on ports 8080 and 5432. PASS if both are free; otherwise WARN and tell me which program uses them. Without Docker, 5432 is my own PostgreSQL: only 8080 must be free.
-10. Linux only: run `id -u`. PASS if it prints 1000; otherwise WARN: Liferay&#x27;s container writes its logs for user ID 1000, so I should download the Liferay DXP bundle from step 3 of the prerequisites page.
+9. Ports: check whether anything is already listening on ports 8080 and 5432. PASS if both are free; otherwise WARN and tell me which program uses them. With Option B, 5432 is my own PostgreSQL: only 8080 must be free.
+10. Linux only: run `id -u`. PASS if it prints 1000; otherwise WARN: Liferay&#x27;s container writes its logs for user ID 1000, so I should choose Option B (without Docker) on the prerequisites page.
 11. Which Docker I use: run `docker context show` and tell me whether it&#x27;s Colima, Rancher Desktop, Docker Desktop or Docker Engine. WARN if more than one of them is installed and running at the same time.
-12. Without Docker only: run `psql --version` (on Windows, also try `C:\courses\pgsql\bin\psql.exe --version`), and list the files in `~/.liferay/bundles`. PASS if PostgreSQL is 16.x and `liferay-dxp-tomcat-2026.q3.10-1793707249.7z` is there; also check that something listens on port 5432 (PostgreSQL is running), and that port 8080 is free.
+12. Option B (without Docker) only: run `psql --version` (on Windows, also try `C:\courses\pgsql\bin\psql.exe --version`), and list the files in `~/.liferay/bundles`. PASS if PostgreSQL is 16.x and `liferay-dxp-tomcat-2026.q3.10-1793707249.7z` is there; also check that something listens on port 5432 (PostgreSQL is running), and that port 8080 is free.
 
 Then show the results as a table with the columns Check, Result (PASS, WARN or FAIL) and Details. For anything that isn&#x27;t PASS, tell me how to fix it on my operating system.
 
-Finally, list what I need to confirm myself, because you can&#x27;t check it: that I have my Liferay DXP activation key file (the free key or a developer key), that I have a Liferay Learn account and have opened the Foundations of Content Management course, and that I can install software and run Docker (or, without Docker, PostgreSQL and Liferay) on this computer during the course.</pre>
+Finally, list what I need to confirm myself, because you can&#x27;t check it: that I have my Liferay DXP activation key file (the free key or a developer key), that I have a Liferay Learn account and have opened the Foundations of Content Management course, and that I can install software and run Docker (Option A) or PostgreSQL and Liferay (Option B) on this computer during the course.</pre>
         </div>
         <ul class="checklist">
           <li class="check-item">
