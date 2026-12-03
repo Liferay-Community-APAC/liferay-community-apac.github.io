@@ -131,14 +131,14 @@ javac 21.0.5</code></pre>
             <input type="checkbox" id="bw-space" data-key="space">
             <div>
               <label for="bw-space" class="check-title">16 GB of memory and 20 GB of free disk space</label>
-              <p>Liferay DXP, its search engine and the PostgreSQL database run on your computer in Docker, next to your editor and browser. You need 16 GB of memory installed, and Docker gets 8 GB of it (step 2). Close other heavy applications during the course.</p>
+              <p>Liferay DXP, its search engine and the PostgreSQL database run on your computer, in Docker or (without Docker) directly, next to your editor and browser. You need 16 GB of memory installed, and Docker gets 8 GB of it (step 2). Close other heavy applications during the course.</p>
             </div>
           </li>
           <li class="check-item">
             <input type="checkbox" id="bw-admin" data-key="admin">
             <div>
               <label for="bw-admin" class="check-title">Permission to install software</label>
-              <p>A company laptop may block installs, Docker or local servers. Check with your IT team before the course, and ask them to allow ports 8080 and 5432 on <code>localhost</code>.</p>
+              <p>A company laptop may block installs, Docker or local servers. Check with your IT team before the course. If Docker isn't allowed, use the <em>Without Docker</em> path in step 2 and tell your instructor before the course. Either way, and ask them to allow ports 8080 and 5432 on <code>localhost</code>.</p>
             </div>
           </li>
           <li class="check-item">
@@ -161,12 +161,13 @@ javac 21.0.5</code></pre>
           <span class="mc-num" aria-hidden="true">2</span>
           <div>
             <h2 id="docker-h">Install Docker</h2>
-            <p>Docker is required. The course runs Liferay DXP and its PostgreSQL database as containers, so the setup is the same on every system. On macOS and Windows, choose one of two options:</p>
+            <p>Docker is recommended. The course runs Liferay DXP and its PostgreSQL database as containers, so the setup is the same on every system. On macOS and Windows, choose one of two options:</p>
             <ul>
               <li><strong>Option A, free:</strong> Colima on macOS, Rancher Desktop on Windows. Free and open source, for any company size.</li>
               <li><strong>Option B, Docker Desktop:</strong> if you already have it, or your company licenses it. Docker Desktop is free only for personal use, education and small businesses (fewer than 250 employees and less than $10 million in revenue).</li>
             </ul>
             <p>On Linux, use Docker Engine: it's free. Install only <strong>one</strong> option. If you have both, quit the one you don't use before the course.</p>
+            <p><strong>Can't install Docker?</strong> On a managed laptop, for example: see <a href="#no-docker">Without Docker</a> at the end of this step.</p>
           </div>
         </div>
         <ul class="checklist">
@@ -216,6 +217,27 @@ wsl --shutdown</code></pre></div>
             </div>
           </li>
         </ul>
+        <details class="howto" id="no-docker" style="margin-top:1rem">
+          <summary>Without Docker: PostgreSQL on your computer, and Liferay as a Tomcat bundle</summary>
+          <p>If you can't install or run Docker, Liferay runs as a <strong>Tomcat bundle</strong> with <strong>PostgreSQL 16 installed on your computer</strong>. Every exercise works the same. Prepare these instead of Docker, and tell your instructor before the course. Then tick this step's two items, and download the bundle in step 3 instead of the two images.</p>
+          <div class="os"><h4>macOS (Homebrew)</h4><pre class="cmd"><code>brew install postgresql@16
+brew services start postgresql@16</code></pre><p>No Homebrew? <a href="https://postgresapp.com/">Postgres.app</a> works too: put it in <em>Applications</em>, open it, then create and start a PostgreSQL 16 server.</p></div>
+          <div class="os"><h4>Windows, without admin rights</h4><p>Download the <strong>PostgreSQL 16</strong> zip for Windows x86-64 from <a href="https://www.enterprisedb.com/download-postgresql-binaries">EDB's binaries page</a> and extract it to <code>C:\courses</code>, which gives <code>C:\courses\pgsql</code>. Then, in PowerShell:</p><pre class="cmd"><code>C:\courses\pgsql\bin\initdb.exe -D C:\courses\pgsql-data -U postgres -A trust -E UTF8 --no-locale
+C:\courses\pgsql\bin\pg_ctl.exe -D C:\courses\pgsql-data -l C:\courses\pgsql-data\server.log start</code></pre><p class="note">It doesn't start with Windows: run the <code>pg_ctl.exe … start</code> line again after each restart. With admin rights, EDB's PostgreSQL 16 installer works too.</p></div>
+          <div class="os"><h4>Linux (Ubuntu or Debian)</h4><pre class="cmd"><code>sudo apt install postgresql</code></pre><p class="note">Check the version with <code>psql --version</code>. If it's older than 16 (Ubuntu 22.04 has 14), install <code>postgresql-16</code> from <a href="https://www.postgresql.org/download/linux/ubuntu/">PostgreSQL's own apt repository</a> instead.</p></div>
+          <p>Leave PostgreSQL running. On the first morning, Setup S.2 of the workbook (<em>Without Docker</em>) creates the course's database user and database, and starts Liferay. Liferay alone takes about 4 GB of memory, so 16 GB on your computer still applies.</p>
+          <p class="check-label">Check it</p>
+          <pre class="cmd"><code>psql --version</code></pre>
+          <p class="expect">You should see <code>psql (PostgreSQL) 16.x</code>. On Windows with the zip, run <code>C:\courses\pgsql\bin\psql.exe --version</code>.</p>
+        </details>
+        <script>
+          (function () {
+            var d = document.getElementById('no-docker');
+            function open() { if (location.hash === '#no-docker') { d.open = true; d.scrollIntoView(); } }
+            window.addEventListener('hashchange', open);
+            open();
+          })();
+        </script>
       </section>
 
       <section class="mc-step" id="downloads" aria-labelledby="downloads-h">
@@ -223,7 +245,7 @@ wsl --shutdown</code></pre></div>
           <span class="mc-num" aria-hidden="true">3</span>
           <div>
             <h2 id="downloads-h">Download ahead of time</h2>
-            <p>These downloads are a few GB. Do them at home or the office, so the course doesn't depend on the venue's Wi-Fi. Start Docker first.</p>
+            <p>These downloads are a few GB. Do them at home or the office, so the course doesn't depend on the venue's Wi-Fi. Start Docker first. Without Docker, skip the two images and download the Liferay DXP bundle instead (under the first item).</p>
           </div>
         </div>
         <ul class="checklist">
@@ -237,10 +259,14 @@ wsl --shutdown</code></pre></div>
 docker image ls liferay/dxp</code></pre>
               <p class="expect">You should see a line for <code>liferay/dxp</code> with the tag <code>2026.q3.10</code>. The columns differ between Docker versions.</p>
               <details class="howto">
-                <summary>Only on Linux if <code>id -u</code> isn't 1000, or if your instructor asks: the Liferay DXP bundle</summary>
-                <p>The course can run Liferay as a Tomcat bundle instead of a container. Save the bundle (about 1.3 GB) in Liferay's download cache:</p>
+                <summary>Without Docker, on Linux if <code>id -u</code> isn't 1000, or if your instructor asks: the Liferay DXP bundle</summary>
+                <p>The course can run Liferay as a Tomcat bundle instead of a container. Save the bundle (about 1.3 GB) in Liferay's download cache. On macOS and Linux:</p>
                 <pre class="cmd"><code>mkdir -p ~/.liferay/bundles
 curl -L -o ~/.liferay/bundles/liferay-dxp-tomcat-2026.q3.10-1793707249.7z https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.7z</code></pre>
+                <p>On Windows (PowerShell):</p>
+                <pre class="cmd"><code>New-Item -ItemType Directory -Force "$env:USERPROFILE\.liferay\bundles"
+curl.exe -L -o "$env:USERPROFILE\.liferay\bundles\liferay-dxp-tomcat-2026.q3.10-1793707249.7z" https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.7z</code></pre>
+                <p class="note">Without Docker, tick this item and the PostgreSQL image item once the bundle is saved.</p>
               </details>
             </div>
           </li>
@@ -352,7 +378,7 @@ postgres     16    3f8b2c1d9a7e   2 weeks ago   453MB</code></pre>
         </ol>
         <div class="mc-prompt">
           <div class="mc-prompt-head"><span>Prompt</span><button type="button" class="mc-copy" data-copy="bw-prompt-text" data-label="Copy" data-copied="Copied" data-fail="Select and copy">Copy</button></div>
-          <pre id="bw-prompt-text">Check that my computer is ready for the Building Enterprise Websites with Liferay and AI course. First tell me my operating system and shell. Then run each check in the terminal, one at a time. Don&#x27;t install, update or change anything.
+          <pre id="bw-prompt-text">Check that my computer is ready for the Building Enterprise Websites with Liferay and AI course. First tell me my operating system and shell. Then run each check in the terminal, one at a time. Don&#x27;t install, update or change anything. If `docker` isn&#x27;t installed, I&#x27;m taking the course without Docker: skip checks 4, 5, 6 and 11, and run check 12 instead.
 
 1. Git: run `git version`. PASS if Git is installed.
 2. Java: run `java -version` and `javac -version`. PASS if both report version 21.x (a JDK, not just a JRE).
@@ -362,13 +388,14 @@ postgres     16    3f8b2c1d9a7e   2 weeks ago   453MB</code></pre>
 6. Images: run `docker image ls liferay/dxp:2026.q3.10` and `docker image ls postgres:16`. PASS if both images are listed.
 7. Memory: report the total and the currently available RAM. PASS if at least 16 GB is installed; WARN if less than 8 GB is available now.
 8. Disk: check the free space on the drive Docker stores its data on. PASS if at least 20 GB is free.
-9. Ports: check whether anything is already listening on ports 8080 and 5432. PASS if both are free; otherwise WARN and tell me which program uses them.
+9. Ports: check whether anything is already listening on ports 8080 and 5432. PASS if both are free; otherwise WARN and tell me which program uses them. Without Docker, 5432 is my own PostgreSQL: only 8080 must be free.
 10. Linux only: run `id -u`. PASS if it prints 1000; otherwise WARN: Liferay&#x27;s container writes its logs for user ID 1000, so I should download the Liferay DXP bundle from step 3 of the prerequisites page.
 11. Which Docker I use: run `docker context show` and tell me whether it&#x27;s Colima, Rancher Desktop, Docker Desktop or Docker Engine. WARN if more than one of them is installed and running at the same time.
+12. Without Docker only: run `psql --version` (on Windows, also try `C:\courses\pgsql\bin\psql.exe --version`), and list the files in `~/.liferay/bundles`. PASS if PostgreSQL is 16.x and `liferay-dxp-tomcat-2026.q3.10-1793707249.7z` is there; also check that something listens on port 5432 (PostgreSQL is running), and that port 8080 is free.
 
 Then show the results as a table with the columns Check, Result (PASS, WARN or FAIL) and Details. For anything that isn&#x27;t PASS, tell me how to fix it on my operating system.
 
-Finally, list what I need to confirm myself, because you can&#x27;t check it: that I have my Liferay DXP activation key file (the free key or a developer key), that I have a Liferay Learn account and have opened the Foundations of Content Management course, and that I can install software and run Docker on this computer during the course.</pre>
+Finally, list what I need to confirm myself, because you can&#x27;t check it: that I have my Liferay DXP activation key file (the free key or a developer key), that I have a Liferay Learn account and have opened the Foundations of Content Management course, and that I can install software and run Docker (or, without Docker, PostgreSQL and Liferay) on this computer during the course.</pre>
         </div>
         <ul class="checklist">
           <li class="check-item">
